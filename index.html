@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBRUM · Licita tu obra con constructoras certificadas</title>
+<meta name="description" content="Publica tu obra una vez y recibe propuestas comparables de constructoras certificadas. Tú comparas y adjudicas.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --ground: #eef2f5; --surface: #fff; --surface-2: #f6f9fb;
+  --line: #dbe3e9; --line-2: #c2ced7;
+  --ink: #1d2c33; --ink-2: #51656e; --ink-3: #8698a1;
+  --brand: #2c4149; --brand-dark: #16242a;
+  --accent: #b0685a; --accent-2: #8e4938; --accent-soft: #f8ebe7;
+  --ok: #2f6a55; --ok-soft: #e7f2ee;
+  --shadow: 0 1px 2px rgba(29,44,51,.05), 0 16px 36px -22px rgba(29,44,51,.32);
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --display: "Archivo", var(--sans);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #141c21; --surface: #1d272d; --surface-2: #232f36;
+    --line: #2f3d45; --line-2: #415259;
+    --ink: #e8eef1; --ink-2: #a9bac3; --ink-3: #7f919a;
+    --brand: #22343b; --brand-dark: #0f191d;
+    --accent: #d08978; --accent-2: #e0a393; --accent-soft: #352623;
+    --ok: #74c0a5; --ok-soft: #1e302a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 36px -22px rgba(0,0,0,.85);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans);
+  font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: 22px; padding-right: 22px; }
+a { color: var(--accent-2); }
+h1,h2,h3 { font-family: var(--display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+
+/* Menú */
+header { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; gap: 22px; height: 66px; }
+.marca { display: flex; align-items: center; gap: 11px; font-family: var(--display); font-weight: 700;
+  letter-spacing: .12em; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+.marca svg { width: 30px; height: 30px; display: block; }
+.links { display: flex; gap: 22px; margin-left: 18px; }
+.links a { color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: .93rem; }
+.links a:hover { color: var(--ink); }
+.nav .sep { margin-left: auto; }
+.ingresar { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .93rem; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 9px;
+  font-weight: 600; font-size: .95rem; text-decoration: none; border: 1px solid transparent;
+  background: var(--accent); color: #fff; white-space: nowrap; }
+.btn:hover { background: var(--accent-2); }
+.btn.ghost { background: transparent; border-color: var(--line-2); color: var(--ink); }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn.sm { padding: 9px 16px; font-size: .88rem; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding-block: 72px 56px; }
+.eyebrow { display: inline-block; font-size: .74rem; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent-2); background: var(--accent-soft);
+  padding: 5px 13px; border-radius: 99px; margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.3rem); font-weight: 800; line-height: 1.06; }
+.hero p.lead { font-size: 1.15rem; color: var(--ink-2); max-width: 48ch; margin: 18px 0 0; }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.sellos { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 28px 0 0; padding: 0; list-style: none; }
+.sellos li { display: flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--ink-2); font-weight: 500; }
+.check { width: 20px; height: 20px; border-radius: 50%; background: var(--ok-soft); color: var(--ok);
+  display: grid; place-items: center; flex: none; }
+.check svg { width: 12px; height: 12px; }
+
+/* Visual del hero: comparación de propuestas */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 22px; }
+.panel-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.panel-top b { font-family: var(--display); font-size: 1.02rem; }
+.tag { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.panel .meta { font-size: .85rem; color: var(--ink-3); margin-bottom: 16px; }
+.oferta { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 13px 14px;
+  border: 1px solid var(--line); border-radius: 11px; margin-top: 10px; background: var(--surface-2); }
+.oferta.top { border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: var(--ok-soft); }
+.oferta .n { font-weight: 600; font-size: .93rem; }
+.oferta .m { font-family: var(--display); font-weight: 700; text-align: right; }
+.oferta .d { font-size: .8rem; color: var(--ink-2); }
+.oferta .c { font-size: .76rem; color: var(--ok); font-weight: 600; text-align: right; }
+.panel .nota { font-size: .76rem; color: var(--ink-3); margin-top: 14px; }
+
+/* Secciones */
+section { padding-block: 64px; }
+section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.titulo-sec { font-size: clamp(1.5rem, 3.2vw, 2rem); font-weight: 700; }
+.sub-sec { color: var(--ink-2); margin: 10px 0 34px; max-width: 60ch; font-size: 1.05rem; }
+.centro { text-align: center; }
+.centro .sub-sec { margin-left: auto; margin-right: auto; }
+
+/* 3 pasos */
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: paso; }
+.paso { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; box-shadow: var(--shadow); }
+.paso .num { font-family: var(--display); font-weight: 800; font-size: 2.1rem; color: var(--accent); line-height: 1; }
+.paso h3 { font-size: 1.15rem; margin: 14px 0 8px; }
+.paso p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+.mas { margin-top: 26px; text-align: center; }
+
+/* Tabla comparativa */
+.tabla { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.tabla th, .tabla td { padding: 15px 18px; border-bottom: 1px solid var(--line); text-align: left; font-size: .95rem; }
+.tabla tr:last-child td { border-bottom: 0; }
+.tabla thead th { font-family: var(--display); font-size: .92rem; background: var(--surface-2); }
+.tabla th.col, .tabla td.col { text-align: center; width: 22%; }
+.tabla th.obrum { color: var(--accent-2); }
+.si { color: var(--ok); font-weight: 700; }
+.no { color: var(--ink-3); }
+
+/* Tipos de obra */
+.tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tipo { background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.tipo b { font-family: var(--display); display: block; font-size: 1.02rem; margin-bottom: 4px; }
+.tipo span { font-size: .9rem; color: var(--ink-2); }
+
+/* Por qué OBRUM */
+.porque { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px; }
+.attr { display: flex; gap: 14px; }
+.attr .ico { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-2);
+  display: grid; place-items: center; flex: none; }
+.attr .ico svg { width: 20px; height: 20px; }
+.attr h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.attr p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+
+/* Validación */
+.valida { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+.lista-val { list-style: none; margin: 0; padding: 0; counter-reset: v; }
+.lista-val li { counter-increment: v; display: grid; grid-template-columns: 34px 1fr; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--line); }
+.lista-val li:last-child { border-bottom: 0; }
+.lista-val li::before { content: counter(v); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--display); font-weight: 700; font-size: .9rem; background: var(--brand); color: #fff; }
+.lista-val b { display: block; font-weight: 600; }
+.lista-val span { color: var(--ink-2); font-size: .93rem; }
+
+/* Sin planos */
+.aviso { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 14px; padding: 24px 28px; }
+.aviso h3 { font-size: 1.15rem; }
+.aviso p { margin: 4px 0 0; color: var(--ink-2); max-width: 60ch; }
+.aviso .sep { margin-left: auto; }
+
+/* Constructoras */
+.constr { background: var(--brand); color: #fff; border-radius: 18px; padding: 44px;
+  display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+.constr h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 1.9rem); }
+.constr p { color: rgba(255,255,255,.8); margin: 12px 0 0; }
+.constr ul { margin: 20px 0 0; padding: 0; list-style: none; }
+.constr li { padding: 7px 0 7px 26px; position: relative; color: rgba(255,255,255,.9); }
+.constr li::before { content: ""; position: absolute; left: 0; top: 15px; width: 12px; height: 2px; background: var(--accent); }
+.constr .cta { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.constr .btn { background: #fff; color: var(--brand-dark); }
+.constr .btn:hover { background: #e8eef1; }
+.constr .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+.constr .btn.ghost:hover { background: rgba(255,255,255,.08); }
+
+/* FAQ */
+.faq { max-width: 780px; margin: 0 auto; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+summary { cursor: pointer; padding: 18px 22px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--display); font-size: 1.3rem; line-height: 1; color: var(--accent); }
+details[open] summary::after { content: "–"; }
+details p { margin: 0; padding: 0 22px 18px; color: var(--ink-2); }
+
+/* Cierre */
+.cierre { text-align: center; }
+.cierre h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); }
+.cierre p { color: var(--ink-2); margin: 10px auto 26px; max-width: 50ch; }
+.cierre .acciones { justify-content: center; }
+
+/* Pie */
+footer { background: var(--brand-dark); color: rgba(255,255,255,.7); padding-block: 44px 28px; font-size: .9rem; }
+.pie { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
+.pie .marca { color: #fff; }
+.pie h4 { font-family: var(--display); color: #fff; margin: 0 0 12px; font-size: .9rem; letter-spacing: .02em; }
+.pie a { color: rgba(255,255,255,.7); text-decoration: none; display: block; padding: 3px 0; }
+.pie a:hover { color: #fff; }
+.legal { border-top: 1px solid rgba(255,255,255,.12); margin-top: 32px; padding-top: 18px; font-size: .82rem; }
+
+@media (max-width: 860px) {
+  .links { display: none; }
+  .hero, .valida, .constr { grid-template-columns: 1fr; }
+  .pasos, .tipos { grid-template-columns: 1fr; }
+  .porque { grid-template-columns: 1fr; }
+  .pie { grid-template-columns: 1fr 1fr; }
+  .constr { padding: 30px; }
+  .aviso .sep { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .ingresar { display: none; }
+  .tabla th, .tabla td { padding: 12px 10px; font-size: .85rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="marca" href="/">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#b0685a" fill-rule="evenodd" stroke="#b0685a" stroke-width="3.2" stroke-linejoin="round" d="M50 6 L80 17 L95 44 L88 74 L60 93 L30 86 L9 60 L16 25 Z M55 23 L75 30 L83 49 L77 69 L58 77 L37 71 L27 53 L33 30 Z"/></svg>
+      OBRUM
+    </a>
+    <nav class="links">
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#validacion">Cómo validamos</a>
+      <a href="#constructoras">Para constructoras</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <span class="sep"></span>
+    <a class="ingresar" href="demo.html">Ingresar</a>
+    <a class="btn sm" href="demo.html">Publica tu obra</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Licitaciones de obra en Chile</span>
+        <h1>Tu obra, cotizada por constructoras que ya revisamos.</h1>
+        <p class="lead">Publicas tu proyecto una vez y recibes propuestas comparables, todas sobre los mismos planos. Tú eliges con quién construir.</p>
+        <div class="acciones">
+          <a class="btn" href="demo.html">Publica tu obra</a>
+          <a class="btn ghost" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+        <ul class="sellos">
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span>Constructoras certificadas</li>
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span>Ofertas sobre la misma base</li>
+          <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg></span>Tú decides a quién adjudicar</li>
+        </ul>
+      </div>
+
+      <div class="panel" aria-label="Ejemplo de comparación de propuestas">
+        <div class="panel-top"><b>Ampliación casa · 85 m²</b><span class="tag">Ejemplo</span></div>
+        <div class="meta">Licitación cerrada · 3 propuestas recibidas</div>
+        <div class="oferta top">
+          <span class="n">Constructora A</span><span class="m">UF 2.940</span>
+          <span class="d">Plazo 5 meses · Pago por avance</span><span class="c">Menor monto</span>
+        </div>
+        <div class="oferta">
+          <span class="n">Constructora B</span><span class="m">UF 3.120</span>
+          <span class="d">Plazo 4 meses · Incluye paisajismo</span><span class="c"></span>
+        </div>
+        <div class="oferta">
+          <span class="n">Constructora C</span><span class="m">UF 3.310</span>
+          <span class="d">Plazo 4,5 meses · Excluye permisos</span><span class="c"></span>
+        </div>
+        <div class="nota">Montos, plazos, formas de pago y exclusiones lado a lado.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="alt" id="como-funciona">
+    <div class="wrap">
+      <div class="centro">
+        <h2 class="titulo-sec">Cómo funciona</h2>
+        <p class="sub-sec">Tres pasos. Sin llamar a diez constructoras ni explicar el proyecto diez veces.</p>
+      </div>
+      <div class="pasos">
+        <div class="paso">
+          <div class="num">1</div>
+          <h3>Publica tu proyecto</h3>
+          <p>Indica ubicación, superficie y plazo deseado, y sube planos, especificaciones técnicas y especialidades.</p>
+        </div>
+        <div class="paso">
+          <div class="num">2</div>
+          <h3>Recibe propuestas</h3>
+          <p>Solo constructoras certificadas pueden ver tu licitación, descargar los antecedentes y ofertar antes de la fecha de cierre.</p>
+        </div>
+        <div class="paso">
+          <div class="num">3</div>
+          <h3>Compara y adjudica</h3>
+          <p>Revisa montos, plazos, formas de pago y exclusiones en una sola vista. Eliges la que más te conviene.</p>
+        </div>
+      </div>
+      <div class="mas"><a class="btn ghost" href="demo.html">Pruébalo en la demo</a></div>
+    </div>
+  </section>
+
+  <!-- COMPARACIÓN -->
+  <div class="wrap">
+    <section>
+      <div class="centro">
+        <h2 class="titulo-sec">OBRUM vs. cotizar por tu cuenta</h2>
+        <p class="sub-sec">Lo que cambia cuando todas las ofertas parten del mismo expediente.</p>
+      </div>
+      <table class="tabla">
+        <thead>
+          <tr><th></th><th class="col obrum">OBRUM</th><th class="col">Por tu cuenta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Constructoras con antecedentes revisados</td><td class="col si">Sí</td><td class="col no">Depende</td></tr>
+          <tr><td>Todas cotizan sobre los mismos planos y EETT</td><td class="col si">Sí</td><td class="col no">Rara vez</td></tr>
+          <tr><td>Ofertas comparables en una sola vista</td><td class="col si">Sí</td><td class="col no">No</td></tr>
+          <tr><td>Fecha de cierre igual para todas</td><td class="col si">Sí</td><td class="col no">No</td></tr>
+          <tr><td>Las constructoras no ven las ofertas de la competencia</td><td class="col si">Sí</td><td class="col no">No siempre</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- TIPOS DE OBRA -->
+  <section class="alt">
+    <div class="wrap">
+      <h2 class="titulo-sec">Qué puedes licitar</h2>
+      <p class="sub-sec">Obras con proyecto definido, de particulares, inversionistas o empresas.</p>
+      <div class="tipos">
+        <div class="tipo"><b>Casa nueva</b><span>Vivienda unifamiliar, de primera o segunda vivienda.</span></div>
+        <div class="tipo"><b>Ampliación</b><span>Nuevos recintos, segundo piso, quinchos y terrazas.</span></div>
+        <div class="tipo"><b>Remodelación</b><span>Cocinas, baños, interiores y cambios de distribución.</span></div>
+        <div class="tipo"><b>Cabañas y turismo</b><span>Complejos de cabañas, hostales y proyectos turísticos.</span></div>
+        <div class="tipo"><b>Locales y oficinas</b><span>Habilitación comercial y oficinas.</span></div>
+        <div class="tipo"><b>Otros proyectos</b><span>Si tienes antecedentes técnicos, se puede licitar.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ OBRUM -->
+  <div class="wrap">
+    <section>
+      <h2 class="titulo-sec">Por qué OBRUM</h2>
+      <p class="sub-sec">Construir es una de las decisiones más caras que vas a tomar. La idea es que la tomes con información.</p>
+      <div class="porque">
+        <div class="attr">
+          <span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2l6 2.5v5c0 4-2.7 6.7-6 8-3.3-1.3-6-4-6-8v-5L10 2z"/><path d="M7 10l2 2 4-4"/></svg></span>
+          <div><h3>Constructoras certificadas</h3><p>Ninguna constructora ve tu proyecto antes de pasar nuestra revisión.</p></div>
+        </div>
+        <div class="attr">
+          <span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M3 8h14M8 8v9"/></svg></span>
+          <div><h3>Una sola base para todas</h3><p>Todas cotizan sobre los mismos documentos. Comparas peras con peras.</p></div>
+        </div>
+        <div class="attr">
+          <span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15V9M10 15V5M16 15v-4"/></svg></span>
+          <div><h3>Competencia real</h3><p>Varias constructoras ofertan con la misma fecha de cierre y sin ver las otras ofertas.</p></div>
+        </div>
+        <div class="attr">
+          <span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="9" width="12" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 016 0V9"/></svg></span>
+          <div><h3>Tus planos protegidos</h3><p>Solo tú y las constructoras certificadas pueden descargarlos.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VALIDACIÓN -->
+  <section class="alt" id="validacion">
+    <div class="wrap valida">
+      <div>
+        <h2 class="titulo-sec">Cómo validamos a las constructoras</h2>
+        <p class="sub-sec">"Certificada" significa algo concreto. Antes de ver una licitación, cada constructora pasa por esta revisión.</p>
+      </div>
+      <ol class="lista-val">
+        <li><div><b>Empresa vigente</b><span>Certificado de vigencia y carpeta tributaria.</span></div></li>
+        <li><div><b>Cumplimiento laboral</b><span>Certificados F30 y F30-1 de la Dirección del Trabajo.</span></div></li>
+        <li><div><b>Seguros</b><span>Pólizas vigentes de responsabilidad civil.</span></div></li>
+        <li><div><b>Obras ejecutadas</b><span>Portafolio con obras similares y referencias de clientes.</span></div></li>
+        <li><div><b>Capacidad según tamaño</b><span>Cada constructora ve solo proyectos acordes a su envergadura.</span></div></li>
+        <li><div><b>Revisión periódica</b><span>Los certificados vencen y se vuelven a pedir.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SIN PLANOS -->
+  <div class="wrap">
+    <section style="padding-bottom: 0;">
+      <div class="aviso">
+        <div>
+          <h3>¿Todavía no tienes planos?</h3>
+          <p>Cuéntanos tu idea y te ayudamos a armar los antecedentes con un arquitecto para que puedas licitar.</p>
+        </div>
+        <span class="sep"></span>
+        <a class="btn ghost" href="mailto:contacto@obrum.cl">Escríbenos</a>
+      </div>
+    </section>
+
+    <!-- CONSTRUCTORAS -->
+    <section id="constructoras">
+      <div class="constr">
+        <div>
+          <span class="eyebrow">Para constructoras</span>
+          <h2>Licitaciones con proyecto definido, sin perseguir clientes.</h2>
+          <p>Accede a obras con planos y especificaciones listos para cotizar, en tu región y a tu escala.</p>
+          <ul>
+            <li>Proyectos con documentación descargable</li>
+            <li>Filtros por tipo de obra, región y documentación disponible</li>
+            <li>Compites en igualdad: misma información y misma fecha de cierre</li>
+            <li>Tu propuesta solo la ve el cliente</li>
+          </ul>
+        </div>
+        <div class="cta">
+          <a class="btn" href="demo.html">Postula tu constructora</a>
+          <a class="btn ghost" href="mailto:contacto@obrum.cl">Hablar con el equipo</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PREGUNTAS -->
+  <section class="alt" id="preguntas">
+    <div class="wrap">
+      <div class="centro">
+        <h2 class="titulo-sec">Preguntas frecuentes</h2>
+        <p class="sub-sec">Lo que más nos preguntan antes de publicar.</p>
+      </div>
+      <div class="faq">
+        <details><summary>¿Qué necesito para publicar una obra?</summary>
+          <p>Ubicación, superficie, plazo deseado y los antecedentes que tengas: planos de arquitectura, especificaciones técnicas y proyectos de especialidades. Mientras más completo, más precisas las ofertas.</p></details>
+        <details><summary>¿Cuántas propuestas voy a recibir?</summary>
+          <p>Depende del tipo y tamaño de la obra y de la región. Tu licitación queda abierta hasta la fecha de cierre que definas.</p></details>
+        <details><summary>¿Quién puede ver mis planos?</summary>
+          <p>Solo tú y las constructoras certificadas. Mientras el proyecto está en borrador, nadie más lo ve.</p></details>
+        <details><summary>¿Estoy obligado a adjudicar?</summary>
+          <p>No. Puedes cerrar la licitación sin elegir a ninguna constructora.</p></details>
+        <details><summary>¿Qué pasa después de adjudicar?</summary>
+          <p>Firmas el contrato directamente con la constructora elegida. Las condiciones de la obra se acuerdan entre ustedes.</p></details>
+        <details><summary>¿Cómo gana dinero OBRUM?</summary>
+          <p>[Por definir con el modelo de negocio.]</p></details>
+        <details><summary>¿Cómo se certifica una constructora?</summary>
+          <p>Postula con sus antecedentes y el equipo de OBRUM los revisa. Ver <a href="#validacion">cómo validamos</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <div class="wrap">
+    <section class="cierre">
+      <h2>Publica tu obra y compara antes de decidir.</h2>
+      <p>O mira primero la plataforma funcionando en la demo navegable.</p>
+      <div class="acciones">
+        <a class="btn" href="demo.html">Publica tu obra</a>
+        <a class="btn ghost" href="demo.html">Abrir la demo</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie">
+      <div>
+        <a class="marca" href="/">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#b0685a" fill-rule="evenodd" stroke="#b0685a" stroke-width="3.2" stroke-linejoin="round" d="M50 6 L80 17 L95 44 L88 74 L60 93 L30 86 L9 60 L16 25 Z M55 23 L75 30 L83 49 L77 69 L58 77 L37 71 L27 53 L33 30 Z"/></svg>
+          OBRUM
+        </a>
+        <p style="margin:12px 0 0; max-width: 32ch;">Marketplace de licitaciones de obra. Chile.</p>
+      </div>
+      <div><h4>Clientes</h4><a href="#como-funciona">Cómo funciona</a><a href="#preguntas">Preguntas</a><a href="demo.html">Demo</a></div>
+      <div><h4>Constructoras</h4><a href="#constructoras">Postular</a><a href="#validacion">Cómo validamos</a></div>
+      <div><h4>OBRUM</h4><a href="mailto:contacto@obrum.cl">Contacto</a><a href="#">Términos</a><a href="#">Privacidad</a></div>
+    </div>
+    <div class="legal">© 2026 OBRUM</div>
+  </div>
+</footer>
+
+</body>
+</html>
